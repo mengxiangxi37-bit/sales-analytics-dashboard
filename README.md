@@ -1,0 +1,221 @@
+# Real-time Sales Analytics Dashboard
+
+A web application for real-time monitoring of sales, reviews, and ratings across multiple e-commerce platforms including Amazon (US, Spain, Italy, Germany, UK) and Mercado Libre (Mexico, Brazil).
+
+## Features
+
+- **Real-time Data Monitoring**: Track sales, reviews, and ratings across different platforms and countries
+- **Sales Trend Visualization**: Interactive charts to visualize sales trends over the past 7 days
+- **Platform Performance**: Detailed performance metrics for each platform and country
+- **Responsive Design**: Optimized for desktop, tablet, and mobile devices
+- **Auto-refresh**: Data automatically refreshes every 30 seconds
+
+## Technologies Used
+
+- **Frontend**: React, TypeScript, Vite
+- **Data Visualization**: Chart.js, React-ChartJS-2
+- **API Requests**: Axios
+- **Deployment**: GitHub Pages, Vercel, Netlify
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18 or higher
+- npm or yarn
+- Git
+
+### Installation
+
+1. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd <repository-directory>
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**:
+   ```bash
+   npm run dev
+   ```
+
+   The application will be available at `http://localhost:5173`
+
+### Build for Production
+
+1. **Build the project**:
+   ```bash
+   npm run build
+   ```
+
+2. **Preview the production build**:
+   ```bash
+   npm run preview
+   ```
+
+## Deployment to GitHub Pages
+
+### Method 1: Using GitHub Actions (Recommended)
+
+1. **Push your code to GitHub**:
+   ```bash
+   git remote add origin https://github.com/your-username/sales-analytics-dashboard.git
+   git branch -M main
+   git push -u origin main
+   ```
+
+2. **Enable GitHub Pages**:
+   - Go to your repository on GitHub
+   - Click on "Settings" → "Pages"
+   - Under "Source", select "GitHub Actions"
+   - Create a new workflow file `.github/workflows/deploy.yml`:
+
+   ```yaml
+   name: Deploy to GitHub Pages
+
+   on:
+     push:
+       branches: [ main ]
+     workflow_dispatch:
+
+   permissions:
+     contents: read
+     pages: write
+     id-token: write
+
+   jobs:
+     deploy:
+       environment:
+         name: github-pages
+         url: ${{ steps.deployment.outputs.page_url }}
+       runs-on: ubuntu-latest
+       steps:
+         - name: Checkout
+           uses: actions/checkout@v4
+         - name: Setup Node
+           uses: actions/setup-node@v4
+           with:
+             node-version: '20'
+             cache: 'npm'
+         - name: Install dependencies
+           run: npm ci
+         - name: Build
+           run: npm run build
+         - name: Upload artifact
+           uses: actions/upload-pages-artifact@v3
+           with:
+             path: './dist'
+         - name: Deploy to GitHub Pages
+           id: deployment
+           uses: actions/deploy-pages@v4
+   ```
+
+3. **Push the workflow file** and GitHub will automatically deploy your site
+
+### Method 2: Using gh-pages Branch
+
+1. **Install gh-pages package**:
+   ```bash
+   npm install -D gh-pages
+   ```
+
+2. **Add deploy script to package.json**:
+   ```json
+   "scripts": {
+     "deploy": "gh-pages -d dist"
+   }
+   ```
+
+3. **Build and deploy**:
+   ```bash
+   npm run build
+   npm run deploy
+   ```
+
+### Method 3: Manual Deployment
+
+1. **Build the project**:
+   ```bash
+   npm run build
+   ```
+
+2. **Create gh-pages branch**:
+   ```bash
+   git checkout -b gh-pages
+   cp -r dist/* .
+   rm -rf dist
+   git add .
+   git commit -m "Deploy to GitHub Pages"
+   git push origin gh-pages
+   ```
+
+3. **Configure GitHub Pages**:
+   - Go to repository Settings → Pages
+   - Select "gh-pages" branch as source
+   - Save and wait for deployment
+
+## Deployment to Vercel
+
+1. **Install Vercel CLI**:
+   ```bash
+   npm install -g vercel
+   ```
+
+2. **Login to Vercel**:
+   ```bash
+   vercel login
+   ```
+
+3. **Deploy**:
+   ```bash
+   vercel
+   ```
+
+## Deployment to Netlify
+
+1. **Install Netlify CLI**:
+   ```bash
+   npm install -g netlify-cli
+   ```
+
+2. **Login to Netlify**:
+   ```bash
+   netlify login
+   ```
+
+3. **Deploy**:
+   ```bash
+   npm run build
+   netlify deploy --prod --dir=dist
+   ```
+
+## Project Structure
+
+```
+src/
+├── components/          # React components
+│   ├── Dashboard.tsx    # Main dashboard component
+│   ├── PlatformCard.tsx # Platform performance card
+│   └── SalesTrendChart.tsx # Sales trend chart
+├── services/           # API services
+│   └── api.ts          # Mock API service
+├── types/              # TypeScript types
+│   └── index.ts        # Type definitions
+├── hooks/              # Custom React hooks
+│   └── useSalesData.ts # Data fetching hook
+├── utils/              # Utility functions
+├── App.tsx             # Main app component
+└── App.css             # Global styles
+```
+
+## Data Source
+
+Currently, the application uses mock data generated by the API service. In a production environment, you would replace this with real API calls to the respective e-commerce platforms' APIs.
+
+## License
+
+This project is licensed under the MIT License.
